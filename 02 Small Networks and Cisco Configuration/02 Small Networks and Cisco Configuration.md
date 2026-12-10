@@ -43,51 +43,30 @@ Step 3: Create network topology
          PC0    PC1        PC2    PC3
 Step 4: Connect all devices
 Select Connections → Copper Straight-Through Cable.
-Device 1
-Port
-Device 2
-Port
-PC0
-Fa0
-Switch0
-Fa0/1
-PC1
-Fa0
-Switch0
-Fa0/2
-PC2
-Fa0
-Switch1
-Fa0/1
-PC3
-Fa0
-Switch1
-Fa0/2
-Router0
-G0/0
-Switch0
-G0/1
-Router0
-G0/1
-Switch1
-G0/1
+```
+
+| Device 1 | Port on Device 1 | Device 2 | Port on Device 2 |
+| --- | --- | --- | --- |
+| PC0 | Fa0 | Switch0 | Fa0/1 |
+| PC1 | Fa0 | Switch0 | Fa0/2 |
+| PC2 | Fa0 | Switch1 | Fa0/1 |
+| PC3 | Fa0 | Switch1 | Fa0/2 |
+| Router0 | G0/0 | Switch0 | G0/1 |
+| Router0 | G0/1 | Switch1 | G0/1 |
+
+```text
 Step 5: Assign IP addresses
 Click on each PC → Desktop → IP Configuration → Static.
-PC
-IP Address
-Default Gateway
-PC0
-192.168.1.2
-192.168.1.1
-PC1
-192.168.1.3
-192.168.1.1
-PC2
-192.168.2.2
-192.168.2.1
-PC3
-192.168.2.3
-192.168.2.1
+```
+
+| PC | IP Address | Default Gateway |
+| --- | --- | --- |
+| PC0 | 192.168.1.2 | 192.168.1.1 |
+| PC1 | 192.168.1.3 | 192.168.1.1 |
+| PC2 | 192.168.2.2 | 192.168.2.1 |
+| PC3 | 192.168.2.3 | 192.168.2.1 |
+
+```text
 Subnet Mask for all PCs:
 255.255.255.0
 

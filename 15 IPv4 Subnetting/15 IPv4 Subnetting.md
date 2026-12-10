@@ -19,26 +19,16 @@ Go to Network Devices → Routers → Add 1 router (1941).
 Step 3 – Connect Devices
 Click Connections (⚡) → Copper Straight-Through.
 Connect the devices as follows:
-Device
-Port
-Device
-Port
-PC0
-FastEthernet0
-Switch0
-Fa0/1
-Switch0
-Fa0/2
-Router0
-G0/0
-Router0
-G0/1
-Switch1
-Fa0/2
-Switch1
-Fa0/1
-PC1
-FastEthernet0
+```
+
+| Device 1 | Port on Device 1 | Device 2 | Port on Device 2 |
+| --- | --- | --- | --- |
+| PC0 | FastEthernet0 | Switch0 | Fa0/1 |
+| Switch0 | Fa0/2 | Router0 | G0/0 |
+| Router0 | G0/1 | Switch1 | Fa0/2 |
+| Switch1 | Fa0/1 | PC1 | FastEthernet0 |
+
+```text
 Topology:
 PC0 — Switch0 — Router0 — Switch1 — PC1
 Step 4 – Calculate Subnetting
@@ -49,26 +39,16 @@ New Prefix: /26
 Subnet Mask: 255.255.255.192
 Block Size: 256 − 192 = 64
 Usable Hosts: 64 − 2 = 62
-Subnet
-Network
-Usable Range
-Broadcast
-1
-.0
-.1–.62
-.63
-2
-.64
-.65–.126
-.127
-3
-.128
-.129–.190
-.191
-4
-.192
-.193–.254
-.255
+```
+
+| Subnet | Network | Usable Range | Broadcast |
+| --- | --- | --- | --- |
+| 1 | .0 | .1–.62 | .63 |
+| 2 | .64 | .65–.126 | .127 |
+| 3 | .128 | .129–.190 | .191 |
+| 4 | .192 | .193–.254 | .255 |
+
+```text
 Step 5 – Configure PC0
 Click PC0 → Desktop → IP Configuration → Static.
 IP Address: 192.168.1.10

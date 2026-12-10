@@ -17,18 +17,17 @@ Step 2: Add Devices
 Step 3: Connect Devices
 Go to Connections → Automatically Choose Connection Type (Lightning icon).
 Connect devices as follows:
-From
-To
-PC0
-Switch0
-Switch0
-Router0 (G0/0)
-Router0 (G0/1)
-Router1 (G0/1)
-Router1 (G0/0)
-Switch1
-Switch1
-PC1
+```
+
+| From | To |
+| --- | --- |
+| PC0 | Switch0 |
+| Switch0 | Router0 (G0/0) |
+| Router0 (G0/1) | Router1 (G0/1) |
+| Router1 (G0/0) | Switch1 |
+| Switch1 | PC1 |
+
+```text
 Topology:
 PC0 — Switch0 — Router0 — Router1 — Switch1 — PC1
 Step 4: Configure PC0
