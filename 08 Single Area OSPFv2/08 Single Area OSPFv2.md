@@ -26,8 +26,11 @@ Think of the network as two small LANs joined by a router link. Both routers adv
 ## 1. Build the network
 
 1. Open Cisco Packet Tracer and choose **File > New**.
+
 2. Under **Network Devices > Routers**, place two **1941** routers. Use the router connected to PC0 as R1 and the router connected to PC1 as R2.
+
 3. Under **End Devices**, place two **PC-PT** devices. Arrange them as PC0, R1, R2, PC1.
+
 4. Use **Connections** to cable the ports shown below. To select both exact ports manually, use **Copper Cross-Over** for these direct Ethernet links. If you use **Automatically Choose Connection Type**, check that the resulting ports match the table.
 
 | Local device | Local port | Remote device | Remote port |
@@ -39,6 +42,7 @@ Think of the network as two small LANs joined by a router link. Both routers adv
 ## 2. Set the PC addresses
 
 1. Click **PC0 > Desktop > IP Configuration**, then choose **Static**. Set the IP address to `192.168.1.2`, subnet mask to `255.255.255.0`, and gateway to `192.168.1.1`.
+
 2. Click **PC1 > Desktop > IP Configuration**, then choose **Static**. Set the IP address to `192.168.2.2`, subnet mask to `255.255.255.0`, and gateway to `192.168.2.1`.
 
 Each PC uses the router port directly connected to it as its default gateway.
@@ -134,7 +138,9 @@ Expect replies in both directions. Retry if the first ping times out while ARP r
 Follow one ping in Packet Tracer to see the path:
 
 1. Switch to **Simulation** mode and keep **ARP** and **ICMP** selected under **Edit Filters**.
+
 2. Choose **Add Simple PDU** (the envelope), click **PC0**, then click **PC1**.
+
 3. Use **Capture/Forward** to follow the ICMP request from **PC0 → R1 → R2 → PC1** and the reply back. Switch to **Realtime** when finished.
 
 ### If a check fails

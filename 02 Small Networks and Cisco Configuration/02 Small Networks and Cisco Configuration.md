@@ -26,14 +26,19 @@ Connect two to four PCs to a switch by Ethernet or associate them with the same 
 
 ### Cisco Packet Tracer
 
-```text
-Step 1: Open Cisco Packet Tracer
+#### 1. Open Cisco Packet Tracer
+
 Open Cisco Packet Tracer and create a new project.
-Step 2: Add network devices
-1 Router – 2911
-2 Switches – 2960
-4 Computers – PC-PT
-Step 3: Create network topology
+
+#### 2. Add network devices
+
+- 1 Router – 2911
+- 2 Switches – 2960
+- 4 Computers – PC-PT
+
+#### 3. Create network topology
+
+```text
                   Router0
                  /       \
              G0/0         G0/1
@@ -41,9 +46,11 @@ Step 3: Create network topology
           Switch0           Switch1
            /    \            /    \
          PC0    PC1        PC2    PC3
-Step 4: Connect all devices
-Select Connections → Copper Straight-Through Cable.
 ```
+
+#### 4. Connect all devices
+
+Select Connections → Copper Straight-Through Cable.
 
 | Device 1 | Port on Device 1 | Device 2 | Port on Device 2 |
 | --- | --- | --- | --- |
@@ -54,10 +61,9 @@ Select Connections → Copper Straight-Through Cable.
 | Router0 | G0/0 | Switch0 | G0/1 |
 | Router0 | G0/1 | Switch1 | G0/1 |
 
-```text
-Step 5: Assign IP addresses
+#### 5. Assign IP addresses
+
 Click on each PC → Desktop → IP Configuration → Static.
-```
 
 | PC | IP Address | Default Gateway |
 | --- | --- | --- |
@@ -66,15 +72,19 @@ Click on each PC → Desktop → IP Configuration → Static.
 | PC2 | 192.168.2.2 | 192.168.2.1 |
 | PC3 | 192.168.2.3 | 192.168.2.1 |
 
-```text
 Subnet Mask for all PCs:
+
 255.255.255.0
 
+#### 6. Configure Router0
 
-Step 6: Configure Router0
 Click Router0 → CLI.
+
 If the initial configuration dialog appears, type no and press Enter.
+
 Execute the following commands:
+
+```text
 enable
 configure terminal
 interface g0/0
@@ -87,14 +97,22 @@ no shutdown
 exit
 end
 write memory
+```
 
-Step 7: Verify router configuration
+#### 7. Verify router configuration
+
+```text
 show ip interface brief
 show ip route
+```
+
 Ensure both configured interfaces show up/up.
 
-Step 8: Configure Switch0 and assign ports
+#### 8. Configure Switch0 and assign ports
+
 Click Switch0 → CLI.
+
+```text
 enable
 configure terminal
 hostname SW1
@@ -110,9 +128,13 @@ exit
 ip default-gateway 192.168.1.1
 end
 write memory
+```
 
-Step 9: Configure Switch1 and assign ports
+#### 9. Configure Switch1 and assign ports
+
 Click Switch1 → CLI.
+
+```text
 enable
 configure terminal
 hostname SW2
@@ -128,27 +150,40 @@ exit
 ip default-gateway 192.168.2.1
 end
 write memory
+```
 
-Step 10: Verify switch configuration
+#### 10. Verify switch configuration
+
 Execute the following commands on both switches:
+
+```text
 show vlan brief
 show interfaces status
 show ip interface brief
 show mac address-table
+```
 
-Step 11: Test network connectivity
+#### 11. Test network connectivity
+
 Click PC0 → Desktop → Command Prompt.
+
+```text
 ping 192.168.1.3
 ping 192.168.1.1
 ping 192.168.2.2
 ping 192.168.2.3
 ping 192.168.1.10
 ping 192.168.2.10
+```
+
 If replies are received, the network is configured successfully.
+
 If the first ping fails, wait a few seconds and try again.
 
-Step 12: Save the practical
+#### 12. Save the practical
+
 Go to File → Save As.
+
 Save the file as:
-Practical_1B.pkt
-```
+
+`Practical_1B.pkt`
